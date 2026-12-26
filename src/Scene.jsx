@@ -22,6 +22,18 @@ void main(){
 }`;
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const routeX = (p) => -1.8 + .95 * (1 - p) + Math.sin(p * Math.PI * 8) * .38;
+const cameraStops = [[0,6],[.075,2],[.19,2],[.25,-6],[.40,-6],[.46,-14],[.61,-14],[.68,-22],[.83,-22],[.90,-31],[1,-31]];
+function journeyDepth(p) {
+  for (let i = 1; i < cameraStops.length; i++) {
+    const [end, to] = cameraStops[i];
+    const [start, from] = cameraStops[i - 1];
+    if (p <= end) {
+      const t = Math.max(0, Math.min(1, (p - start) / (end - start)));
+      return from + (to - from) * t * t * (3 - 2 * t);
+    }
+  }
+  return cameraStops[cameraStops.length - 1][1];
+}
 
 function Water() {
   const material = useRef();
@@ -99,7 +111,7 @@ function ProjectPanel({ project, index }) {
   const x = compact ? .7 : 2.3;
   const z = [-5, -13, -21, -29, -38][index];
   return <mesh position={[x, 1.05, z]} rotation={[0, -x*.045, 0]}>
-    <planeGeometry args={compact ? [2.8, 1.75] : [4.8, 3]} />
+    <planeGeometry args={compact ? [1.9, 1.19] : [4.8, 3]} />
     <meshBasicMaterial map={texture} side={THREE.DoubleSide} toneMapped={false} />
   </mesh>;
 }
@@ -109,7 +121,7 @@ function JourneyRig({ progress }) {
   const compact = useThree(state => state.size.width < 700);
   useFrame(({ camera, pointer }, delta) => {
     const p = progress.current;
-    const z = 6 - p * 37;
+    const z = journeyDepth(p);
     const x = routeX(p);
     const targetX = x * .18 + (reducedMotion() ? 0 : pointer.x * .12);
     camera.position.x = THREE.MathUtils.damp(camera.position.x, targetX, 7, delta);
