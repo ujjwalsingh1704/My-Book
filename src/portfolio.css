@@ -75,3 +75,13 @@ h1,h2,h3,.hero-name{font-family:'Libre Caslon Display',Georgia,serif;font-weight
 @media(max-width:1050px){.desktop-nav{gap:13px}.desktop-nav a,.desktop-nav button{font-size:13px}.monogram b{font-size:14px}}
 @media(max-width:850px){.desktop-nav{display:none}.mobile-menu-toggle{display:block}.about-stage{display:flex;flex-direction:column;align-items:stretch;padding:90px 20px 24px}.about-visual{position:relative;inset:auto;order:0;height:clamp(300px,60vw,490px);margin:-35px -20px 12px}.about-character{inset:0}.code-name{top:2%;right:8%;width:70%}.about-card{order:1;width:100%;max-width:none}.about-row{grid-template-columns:100px 1fr}}
 @media(max-width:450px){.monogram{gap:8px}.monogram b{font-size:13px}.header-actions{gap:12px}.quiet-button{font-size:13px}.about-card{padding:20px}.about-row{grid-template-columns:76px 1fr}}
+
+.journey{height:600svh}
+.journey-caption{position:absolute;z-index:7;left:clamp(24px,4vw,70px);bottom:clamp(30px,6vh,80px);width:min(430px,42vw);animation:caption-in .35s ease-out both}
+.journey-caption .eyebrow{margin:0 0 4px;color:#ffc27d}.caption-stack{font-size:14px;color:#c4d4ed;margin:0 0 14px}
+.journey-caption h2{font-size:clamp(36px,4.4vw,76px);line-height:1;letter-spacing:-.04em;text-shadow:0 2px 20px #080d19}
+.caption-bio{color:#dce7f7;font-size:clamp(15px,1.25vw,20px);line-height:1.45;margin:12px 0 16px;text-shadow:0 2px 8px #080d19}
+.journey-caption .pill{margin:0 8px 6px 0}
+@keyframes caption-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.journey-caption{width:calc(100% - 48px);bottom:26px}.journey-caption h2{font-size:clamp(32px,8vw,48px)}.caption-bio{font-size:14px;margin:8px 0 10px}.caption-stack{font-size:12px;margin-bottom:6px}.journey-progress{top:78px;bottom:auto}}
+@media(prefers-reduced-motion:reduce){.journey{height:100svh}.journey-caption{animation:none}}

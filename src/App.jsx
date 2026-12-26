@@ -74,6 +74,7 @@ function Hero() {
   const journey = useRef(null);
   const progress = useRef(0);
   const [sceneVisible, setSceneVisible] = useState(true);
+  const [featured, setFeatured] = useState(-1);
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setSceneVisible(entry.isIntersecting));
     observer.observe(journey.current);
@@ -88,6 +89,8 @@ function Hero() {
       const distance = Math.max(1, el.offsetHeight - window.innerHeight);
       const p = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : Math.max(0, Math.min(1, -el.getBoundingClientRect().top / distance));
       progress.current = p;
+      const stops = [.08, .216, .432, .649, .878];
+      setFeatured(stops.reduce((current, stop, index) => p >= stop ? index : current, -1));
       el.style.setProperty('--journey', String(p));
       el.dataset.travelling = p > .08 ? 'true' : 'false';
     };
@@ -110,6 +113,14 @@ function Hero() {
       <p className="hero-role">Software engineer <span>/</span> Full stack developer</p>
       <a className="pill light" href="#work">See the work <span>↗</span></a>
     </div>
+    {featured >= 0 && <div className="journey-caption" key={projects[featured].repo}>
+      <p className="eyebrow">{featured + 1} of {projects.length}</p>
+      <p className="caption-stack">{projects[featured].stack}</p>
+      <h2>{projects[featured].title}</h2>
+      <p className="caption-bio">{projects[featured].description}</p>
+      <a className="pill light" href={`https://github.com/ujjwalsingh1704/${projects[featured].repo}`} target="_blank" rel="noreferrer">Code ↗</a>
+      <a className="pill" href={'#project-' + featured}>Project details ↓</a>
+    </div>}
     <a className="scroll-cue" href="#work"><span>Scroll down</span><b>⌄</b></a>
     <div className="journey-progress" aria-hidden="true"><span>Exploring projects</span><i><b /></i></div>
   </div></section>;

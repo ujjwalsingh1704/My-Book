@@ -1,5 +1,5 @@
 import { Component, Suspense, useEffect, useMemo, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Astronaut } from './components/Astronaut';
 import { projects } from './projects';
 import * as THREE from 'three';
@@ -21,7 +21,7 @@ void main(){
   #include <colorspace_fragment>
 }`;
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const routeX = (p) => Math.sin(p * Math.PI * 4) * 1.55 - .7 * (1 - p);
+const routeX = (p) => -1.8 + .95 * (1 - p) + Math.sin(p * Math.PI * 8) * .38;
 
 function Water() {
   const material = useRef();
@@ -93,21 +93,23 @@ function makePanelTexture(project, index) {
 }
 
 function ProjectPanel({ project, index }) {
+  const compact = useThree(state => state.size.width < 700);
   const texture = useMemo(() => makePanelTexture(project, index), [project, index]);
   useEffect(() => () => texture.dispose(), [texture]);
-  const x = [-3.2, 3.2, -3.2, 3.2, 0][index];
+  const x = compact ? .7 : 2.3;
   const z = [-5, -13, -21, -29, -38][index];
   return <mesh position={[x, 1.05, z]} rotation={[0, -x*.045, 0]}>
-    <planeGeometry args={[4.2, 2.625]} />
+    <planeGeometry args={compact ? [2.8, 1.75] : [4.8, 3]} />
     <meshBasicMaterial map={texture} side={THREE.DoubleSide} toneMapped={false} />
   </mesh>;
 }
 
 function JourneyRig({ progress }) {
   const traveler = useRef();
+  const compact = useThree(state => state.size.width < 700);
   useFrame(({ camera, pointer }, delta) => {
     const p = progress.current;
-    const z = 6 - p * 30;
+    const z = 6 - p * 37;
     const x = routeX(p);
     const targetX = x * .18 + (reducedMotion() ? 0 : pointer.x * .12);
     camera.position.x = THREE.MathUtils.damp(camera.position.x, targetX, 7, delta);
@@ -115,7 +117,7 @@ function JourneyRig({ progress }) {
     camera.position.z = z;
     camera.lookAt(x * .18, .05, z - 6);
     if (traveler.current) {
-      traveler.current.position.set(x, 0, -p * 33);
+      traveler.current.position.set(compact ? x * .38 : x, 0, z - 6 - p * .4);
       traveler.current.rotation.y = Math.cos(p*Math.PI*4) * .55;
     }
   });
