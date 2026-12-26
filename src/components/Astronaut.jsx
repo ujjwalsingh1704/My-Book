@@ -6,12 +6,13 @@ Source: https://sketchfab.com/3d-models/tenhun-falling-spaceman-fanart-9fd80b6a2
 Title: Tenhun Falling spaceman (FanArt)
 */
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
+import { Quaternion, Vector3 } from "three";
 import { useGLTF, useAnimations } from "@react-three/drei";
 import { useMotionValue, useSpring } from "motion/react";
 import { useFrame } from "@react-three/fiber";
 
-export function Astronaut(props) {
+export function Astronaut({ danceProgress, ...props }) {
   const group = useRef();
   const { nodes, materials, animations } = useGLTF(
     "/models/tenhun_falling_spaceman_fanart.glb"
@@ -28,8 +29,43 @@ export function Astronaut(props) {
   useEffect(() => {
     ySpring.set(-1);
   }, [ySpring]);
-  useFrame(() => {
+  const danceBones = useMemo(() => {
+    const bones = {};
+    nodes.metarig_rootJoint.traverse((bone) => {
+      const name = bone.name.toLowerCase().replace(/[^a-z0-9]/g, '');
+      for (const part of ['spine', 'upperarml', 'upperarmr', 'forearml', 'forearmr', 'thighl', 'thighr', 'shinl', 'shinr']) {
+        if (name === `${part}metarig`) bones[part] = bone;
+      }
+    });
+    return { bones, world: new Quaternion(), turn: new Quaternion(), axis: new Vector3() };
+  }, [nodes]);
+  useFrame(({ clock }) => {
+    if (!group.current) return;
     group.current.position.y = ySpring.get();
+    if (!danceProgress || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const phase = clock.elapsedTime * 3.8 + danceProgress.current * Math.PI * 18;
+    const beat = Math.sin(phase);
+    const bounce = Math.cos(phase * 2);
+    const { bones, world, turn, axis } = danceBones;
+    // Apply joint rotations after the idle animation, in world-space axes.
+    const swing = (part, x, y, z, angle) => {
+      const bone = bones[part];
+      if (!bone) return;
+      bone.getWorldQuaternion(world).invert();
+      axis.set(x, y, z).normalize().applyQuaternion(world);
+      turn.setFromAxisAngle(axis, angle);
+      bone.quaternion.multiply(turn);
+    };
+    swing('spine', 0, 0, 1, beat * .14);
+    swing('upperarml', 0, 0, 1, -.35 - beat * .55);
+    swing('upperarmr', 0, 0, 1, .35 - beat * .55);
+    swing('forearml', 1, 0, 0, .35 + beat * .22);
+    swing('forearmr', 1, 0, 0, .35 - beat * .22);
+    swing('thighl', 0, 0, 1, beat * .42);
+    swing('thighr', 0, 0, 1, -beat * .42);
+    swing('shinl', 1, 0, 0, .15 + Math.max(0, beat) * .35);
+    swing('shinr', 1, 0, 0, .15 + Math.max(0, -beat) * .35);
+    group.current.position.y += Math.abs(bounce) * .10;
   });
   return (
     <group
@@ -128,3 +164,4 @@ export function Astronaut(props) {
 }
 
 useGLTF.preload("/models/tenhun_falling_spaceman_fanart.glb");
+

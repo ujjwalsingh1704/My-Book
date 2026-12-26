@@ -21,7 +21,7 @@ void main(){
   #include <colorspace_fragment>
 }`;
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const routeX = (p) => Math.sin(p * Math.PI * 3) * 1.05;
+const routeX = (p) => Math.sin(p * Math.PI * 4) * 1.55 - .7 * (1 - p);
 
 function Water() {
   const material = useRef();
@@ -96,7 +96,7 @@ function ProjectPanel({ project, index }) {
   const texture = useMemo(() => makePanelTexture(project, index), [project, index]);
   useEffect(() => () => texture.dispose(), [texture]);
   const x = [-3.2, 3.2, -3.2, 3.2, 0][index];
-  const z = [-5, -11, -17, -23, -30][index];
+  const z = [-5, -13, -21, -29, -38][index];
   return <mesh position={[x, 1.05, z]} rotation={[0, -x*.045, 0]}>
     <planeGeometry args={[4.2, 2.625]} />
     <meshBasicMaterial map={texture} side={THREE.DoubleSide} toneMapped={false} />
@@ -107,22 +107,22 @@ function JourneyRig({ progress }) {
   const traveler = useRef();
   useFrame(({ camera, pointer }, delta) => {
     const p = progress.current;
-    const z = 6 - p * 31;
+    const z = 6 - p * 30;
     const x = routeX(p);
-    const targetX = x + (reducedMotion() ? 0 : pointer.x * .12);
+    const targetX = x * .18 + (reducedMotion() ? 0 : pointer.x * .12);
     camera.position.x = THREE.MathUtils.damp(camera.position.x, targetX, 7, delta);
     camera.position.y = 1.5;
     camera.position.z = z;
-    camera.lookAt(x * .7, .05, z - 6);
+    camera.lookAt(x * .18, .05, z - 6);
     if (traveler.current) {
-      traveler.current.position.set(x * .7, 0, z - 6);
-      traveler.current.rotation.y = Math.cos(p*Math.PI*3) * .2;
+      traveler.current.position.set(x, 0, -p * 33);
+      traveler.current.rotation.y = Math.cos(p*Math.PI*4) * .55;
     }
   });
   return <group ref={traveler} position={[0, 0, 0]}>
     <Platform />
     <group scale={.48} rotation={[0, 0, Math.PI]}>
-      <Suspense fallback={null}><Astronaut scale={.38} position={[0, -1, 0]} /></Suspense>
+      <Suspense fallback={null}><Astronaut scale={.38} position={[0, -1, 0]} danceProgress={progress} /></Suspense>
     </group>
   </group>;
 }
