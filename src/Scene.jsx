@@ -152,3 +152,29 @@ export default function Scene({ progress }) {
     </Canvas></SceneBoundary>
   </div>;
 }
+
+function AboutRig() {
+  const progress = useRef(.18);
+  const model = useRef();
+  useFrame(({ camera, clock }) => {
+    camera.lookAt(0, .05, 0);
+    if (model.current && !reducedMotion()) {
+      model.current.rotation.y = Math.sin(clock.elapsedTime * 1.2) * .3;
+    }
+  });
+  return <group>
+    <Platform />
+    <group ref={model}><group scale={.48} rotation={[0, 0, Math.PI]}>
+      <Suspense fallback={null}><Astronaut scale={.38} danceProgress={progress} /></Suspense>
+    </group></group>
+  </group>;
+}
+
+export function AboutScene() {
+  return <SceneBoundary><Canvas camera={{ position: [0, 1.5, 6], fov: 43 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
+    <ambientLight intensity={1.5} />
+    <directionalLight position={[3, 5, 4]} intensity={2.2} />
+    <pointLight position={[-3, 1, 1]} intensity={18} color="#75cfff" />
+    <Water /><AboutRig />
+  </Canvas></SceneBoundary>;
+}

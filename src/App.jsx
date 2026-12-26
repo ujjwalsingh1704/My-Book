@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { projects } from './projects';
 import ProjectArt from './ProjectArt';
 import Scene from './Scene';
+import About from './About';
 import './portfolio.css';
 
-const sections = [['Home', 'home'], ['Work', 'work'], ['About', 'about'], ['Contact', 'contact']];
+const sections = [['About', 'about'], ['The work', 'work'], ['Skills', 'skills'], ['Journey', 'journey'], ['Contact', 'contact']];
 
 function SoundControl() {
   const [on, setOn] = useState(false);
@@ -42,18 +43,29 @@ function SoundControl() {
 
 function Header() {
   const [open, setOpen] = useState(false);
+  const [all, setAll] = useState(false);
+  const closeMenus = () => { setOpen(false); setAll(false); };
   useEffect(() => {
-    const close = (event) => { if (event.key === 'Escape') setOpen(false); };
+    const close = (event) => { if (event.key === 'Escape') { setOpen(false); setAll(false); } };
     window.addEventListener('keydown', close);
     return () => window.removeEventListener('keydown', close);
   }, []);
   return <header className="site-header">
-    <a className="monogram" href="#home" aria-label="Ujjwal Singh, home" onClick={() => setOpen(false)}>US</a>
+    <a className="monogram" href="#home" aria-label="Ujjwal Singh, home" onClick={closeMenus}><span>US</span><b>Ujjwal Singh</b></a>
+    <nav className="desktop-nav" aria-label="Main navigation">
+      {sections.map(([label, id]) => <a key={id} href={'#' + id} onClick={closeMenus}>{label}</a>)}
+      <button className="quiet-button" aria-expanded={all} onClick={() => setAll(!all)}>All projects</button>
+    </nav>
     <div className="header-actions"><SoundControl />
-      <button className="quiet-button" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
+      <button className="quiet-button mobile-menu-toggle" aria-expanded={open} aria-controls="site-menu" onClick={() => { setOpen(!open); setAll(false); }}>{open ? 'Close' : 'Menu'}</button>
     </div>
     {open && <nav id="site-menu" className="menu-panel" aria-label="Main navigation">
-      {sections.map(([label, id], i) => <a key={id} href={'#' + id} onClick={() => setOpen(false)}><small>0{i + 1}</small>{label}<span>↗</span></a>)}
+      {sections.map(([label, id], i) => <a key={id} href={'#' + id} onClick={closeMenus}><small>0{i + 1}</small>{label}<span>↗</span></a>)}
+      <button className="quiet-button" onClick={() => { setOpen(false); setAll(true); }}>All projects</button>
+    </nav>}
+    {all && <nav className="menu-panel project-menu" aria-label="All projects">
+      <button className="quiet-button" onClick={closeMenus}>Close ×</button>
+      {projects.map((project, i) => <a key={project.repo} href={'#project-' + i} onClick={closeMenus}><small>0{i + 1}</small>{project.title}<span>↗</span></a>)}
     </nav>}
   </header>;
 }
@@ -61,6 +73,12 @@ function Header() {
 function Hero() {
   const journey = useRef(null);
   const progress = useRef(0);
+  const [sceneVisible, setSceneVisible] = useState(true);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setSceneVisible(entry.isIntersecting));
+    observer.observe(journey.current);
+    return () => observer.disconnect();
+  }, []);
   useEffect(() => {
     let frame = 0;
     const update = () => {
@@ -84,7 +102,7 @@ function Hero() {
     };
   }, []);
   return <section id="home" className="journey" ref={journey}><div className="hero">
-    <div className="hero-scene" aria-hidden="true"><Scene progress={progress} /></div>
+    <div className="hero-scene" aria-hidden="true">{sceneVisible && <Scene progress={progress} />}</div>
     <div className="hero-shade" />
     <div className="hero-copy">
       <h1>I build ideas,<br /><em>then bring them to life.</em></h1>
@@ -100,7 +118,7 @@ function Hero() {
 function Work() {
   return <section id="work" className="work-section">
     <div className="section-intro"><span className="eyebrow">01 / Selected work</span><h2>Projects</h2></div>
-    {projects.map((project, i) => <article className="project-stage" key={project.repo}>
+    {projects.map((project, i) => <article className="project-stage" id={'project-' + i} key={project.repo}>
       <div className="project-visual"><ProjectArt index={i} /></div>
       <div className="project-copy">
         <p className="eyebrow">{String(i + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</p>
@@ -110,22 +128,6 @@ function Work() {
         <a className="pill" href={`https://github.com/ujjwalsingh1704/${project.repo}`} target="_blank" rel="noreferrer">View code <span>↗</span></a>
       </div>
     </article>)}
-  </section>;
-}
-
-function About() {
-  return <section id="about" className="about-section content-section">
-    <span className="eyebrow">02 / About</span>
-    <h2>Behind the code.</h2>
-    <div className="about-grid"><div>
-      <p className="lead">I’m Ujjwal, an aspiring software engineer building full stack applications and AI-powered tools.</p>
-      <p>I’m pursuing a B.E. in Electronics and Communication at Nitte Meenakshi Institute of Technology, Bengaluru, with graduation expected in 2027.</p>
-      <h3>Experience</h3><p>Full Stack Web Developer Intern at Kogniti Minds Private Limited · May–June 2025</p>
-      <p>Developed web application features, integrated frontend components with backend APIs and worked with database operations.</p>
-    </div><div className="skills-panel"><h3>Toolkit</h3>
-      {['Java', 'JavaScript', 'Python', 'SQL', 'Spring Boot', 'React', 'Next.js', 'Node.js', 'PostgreSQL', 'MongoDB', 'Docker', 'Kubernetes'].map(skill => <span className="skill" key={skill}>{skill}</span>)}
-      <h3>Highlights</h3><p>Paytm AI Ideathon finalist · Code Conspiracy Hackathon first place · 100+ LeetCode problems solved</p>
-    </div></div>
   </section>;
 }
 
