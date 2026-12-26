@@ -1,4 +1,4 @@
-import { Suspense, useMemo, useRef } from 'react';
+import { Component, Suspense, useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Astronaut } from './components/Astronaut';
 import * as THREE from 'three';
@@ -72,19 +72,25 @@ const stars = Array.from({ length: 100 }, (_, i) => ({
   opacity: .2 + (i % 5) * .13, width: i % 9 === 0 ? 3 : 2,
 }));
 
+class SceneBoundary extends Component {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() { return this.state.failed ? null : this.props.children; }
+}
+
 export default function Scene() {
   return <div className="scene-art">
     <div className="stars">{stars.map((style, i) => <i key={i} style={style} />)}</div>
     <div className="floating-preview preview-left"><img src="/assets/projects/scholarbee.png" alt="" /></div>
     <div className="floating-preview preview-right"><img src="/assets/projects/real-time.png" alt="" /></div>
     <div className="scene-glyphs"><span>{'{ }'}</span><span>{'</>'}</span><span>✦</span><span>∑</span><span>[ ]</span></div>
-    <Canvas camera={{ position: [0, 1.5, 6], fov: 43 }} dpr={[1, 1.6]} gl={{ alpha: true, antialias: true }}>
+    <SceneBoundary><Canvas camera={{ position: [0, 1.5, 6], fov: 43 }} dpr={[1, 1.6]} gl={{ alpha: true, antialias: true }}>
       <ambientLight intensity={1.5} />
       <directionalLight position={[3, 5, 4]} intensity={2.2} />
       <pointLight position={[-3, 1, 1]} intensity={18} color="#75cfff" />
       <Water /><Platform />
       <Suspense fallback={null}><Astronaut scale={.38} position={[0, -1, 0]} /></Suspense>
       <Rig />
-    </Canvas>
+    </Canvas></SceneBoundary>
   </div>;
 }
