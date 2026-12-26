@@ -59,8 +59,32 @@ function Header() {
 }
 
 function Hero() {
-  return <section id="home" className="hero">
-    <div className="hero-scene" aria-hidden="true"><Scene /></div>
+  const journey = useRef(null);
+  const progress = useRef(0);
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const el = journey.current;
+      if (!el) return;
+      const distance = Math.max(1, el.offsetHeight - window.innerHeight);
+      const p = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : Math.max(0, Math.min(1, -el.getBoundingClientRect().top / distance));
+      progress.current = p;
+      el.style.setProperty('--journey', String(p));
+      el.dataset.travelling = p > .08 ? 'true' : 'false';
+    };
+    const schedule = () => { if (!frame) frame = window.requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      window.cancelAnimationFrame(frame);
+    };
+  }, []);
+  return <section id="home" className="journey" ref={journey}><div className="hero">
+    <div className="hero-scene" aria-hidden="true"><Scene progress={progress} /></div>
     <div className="hero-shade" />
     <div className="hero-copy">
       <h1>I build ideas,<br /><em>then bring them to life.</em></h1>
@@ -69,7 +93,8 @@ function Hero() {
       <a className="pill light" href="#work">See the work <span>↗</span></a>
     </div>
     <a className="scroll-cue" href="#work"><span>Scroll down</span><b>⌄</b></a>
-  </section>;
+    <div className="journey-progress" aria-hidden="true"><span>Exploring projects</span><i><b /></i></div>
+  </div></section>;
 }
 
 function Work() {
