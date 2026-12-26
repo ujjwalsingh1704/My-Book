@@ -105,7 +105,7 @@ function makePanelTexture(project, index) {
 }
 
 function ProjectPanel({ project, index }) {
-  const compact = useThree(state => state.size.width < 700);
+  const compact = useThree(state => state.size.width / state.size.height < 1.25);
   const texture = useMemo(() => makePanelTexture(project, index), [project, index]);
   useEffect(() => () => texture.dispose(), [texture]);
   const x = compact ? .7 : 2.3;
@@ -118,7 +118,7 @@ function ProjectPanel({ project, index }) {
 
 function JourneyRig({ progress }) {
   const traveler = useRef();
-  const compact = useThree(state => state.size.width < 700);
+  const compact = useThree(state => state.size.width / state.size.height < 1.25);
   useFrame(({ camera, pointer }, delta) => {
     const p = progress.current;
     const z = journeyDepth(p);
