@@ -123,7 +123,7 @@ function Contact() {
     <div className="contact-links"><a className="pill light" href="mailto:maharishisingh1703@gmail.com">Email me ↗</a>
       <a className="pill" href="https://www.linkedin.com/in/ujjwal-singh-956153281/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
       <a className="pill" href="https://github.com/ujjwalsingh1704" target="_blank" rel="noreferrer">GitHub ↗</a></div>
-    <div className="footer-line"><span>© Ujjwal Singh</span><a href="#home">Back to top ↑</a></div>
+    <div className="footer-line"><span>© Ujjwal Singh · <a href="https://sketchfab.com/3d-models/tenhun-falling-spaceman-fanart-9fd80b6a259f41fd99e6f56eee686dc5" target="_blank" rel="noreferrer">Astronaut by wallmasterr, CC BY 4.0</a></span><a href="#home">Back to top ↑</a></div>
   </footer>;
 }
 
