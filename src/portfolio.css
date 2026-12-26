@@ -70,6 +70,8 @@ h1,h2,h3,.hero-name{font-family:'Libre Caslon Display',Georgia,serif;font-weight
 .about-row small{display:block;margin-top:3px;line-height:1.4}
 .about-skills{display:flex;flex-wrap:wrap;gap:5px 8px}.about-skills span{border:1px solid var(--line);border-radius:20px;padding:4px 9px;color:#d6e6fa;font-size:13px}
 .about-actions{display:flex;gap:10px;margin-top:14px}
+.about-stage{scroll-margin-top:0}
+.about-character{mask-image:linear-gradient(to bottom,transparent,#000 22%),linear-gradient(to right,transparent,#000 12%,#000 98%);mask-composite:intersect}
 @media(max-width:1050px){.desktop-nav{gap:13px}.desktop-nav a,.desktop-nav button{font-size:13px}.monogram b{font-size:14px}}
 @media(max-width:850px){.desktop-nav{display:none}.mobile-menu-toggle{display:block}.about-stage{display:flex;flex-direction:column;align-items:stretch;padding:90px 20px 24px}.about-visual{position:relative;inset:auto;order:0;height:clamp(300px,60vw,490px);margin:-35px -20px 12px}.about-character{inset:0}.code-name{top:2%;right:8%;width:70%}.about-card{order:1;width:100%;max-width:none}.about-row{grid-template-columns:100px 1fr}}
 @media(max-width:450px){.monogram{gap:8px}.monogram b{font-size:13px}.header-actions{gap:12px}.quiet-button{font-size:13px}.about-card{padding:20px}.about-row{grid-template-columns:76px 1fr}}
