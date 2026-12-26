@@ -1,22 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { myProjects } from './constants';
+import { projects } from './projects';
+import ProjectArt from './ProjectArt';
 import Scene from './Scene';
 import './portfolio.css';
 
-const projectLinks = {
-  ScholarBEE: 'ScholarBEE',
-  'Real-Time Tracker': 'Real-time-Tracker',
-  'Tissue Server': 'Tissue-Server',
-  Medic: 'Medic',
-  'Ece-dashboard': 'ece-dashboard',
-};
-const projectNotes = {
-  ScholarBEE: 'A micro-scholarship management platform connecting students with organizations offering financial aid.',
-  'Real-Time Tracker': 'A live tracking interface for monitoring location and movement in real time.',
-  'Tissue Server': 'An interactive single-page application built with Blazor WebAssembly, .NET and SQLite.',
-  Medic: 'A fall detection and emergency alert concept that shares a person’s location with registered contacts.',
-  'Ece-dashboard': 'A responsive dashboard created for the IIT Bhubaneswar hackathon.',
-};
 const sections = [['Home', 'home'], ['Work', 'work'], ['About', 'about'], ['Contact', 'contact']];
 
 function SoundControl() {
@@ -88,13 +75,14 @@ function Hero() {
 function Work() {
   return <section id="work" className="work-section">
     <div className="section-intro"><span className="eyebrow">01 / Selected work</span><h2>Projects</h2></div>
-    {myProjects.map((project, i) => <article className="project-stage" key={project.id}>
-      <div className="project-visual"><img src={project.image} alt={`${project.title} project preview`} loading="lazy" /></div>
+    {projects.map((project, i) => <article className="project-stage" key={project.repo}>
+      <div className="project-visual"><ProjectArt index={i} /></div>
       <div className="project-copy">
-        <p className="eyebrow">{String(i + 1).padStart(2, '0')} / {String(myProjects.length).padStart(2, '0')}</p>
+        <p className="eyebrow">{String(i + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</p>
         <h3>{project.title}</h3>
-        <p>{projectNotes[project.title] || project.description}</p>
-        <a className="pill" href={`https://github.com/ujjwalsingh1704/${projectLinks[project.title]}`} target="_blank" rel="noreferrer">View code <span>↗</span></a>
+        <p>{project.description}</p>
+        <p className="project-stack">{project.stack}</p>
+        <a className="pill" href={`https://github.com/ujjwalsingh1704/${project.repo}`} target="_blank" rel="noreferrer">View code <span>↗</span></a>
       </div>
     </article>)}
   </section>;

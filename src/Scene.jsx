@@ -2,6 +2,7 @@ import { Component, Suspense, useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Astronaut } from './components/Astronaut';
 import * as THREE from 'three';
+import ProjectArt from './ProjectArt';
 
 const vertex = `varying vec3 p;
 void main(){ vec4 w = modelMatrix * vec4(position,1.0); p=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`;
@@ -81,8 +82,8 @@ class SceneBoundary extends Component {
 export default function Scene() {
   return <div className="scene-art">
     <div className="stars">{stars.map((style, i) => <i key={i} style={style} />)}</div>
-    <div className="floating-preview preview-left"><img src="/assets/projects/scholarbee.png" alt="" /></div>
-    <div className="floating-preview preview-right"><img src="/assets/projects/real-time.png" alt="" /></div>
+    <div className="floating-preview preview-left"><ProjectArt index={0} /></div>
+    <div className="floating-preview preview-right"><ProjectArt index={1} /></div>
     <div className="scene-glyphs"><span>{'{ }'}</span><span>{'</>'}</span><span>✦</span><span>∑</span><span>[ ]</span></div>
     <SceneBoundary><Canvas camera={{ position: [0, 1.5, 6], fov: 43 }} dpr={[1, 1.6]} gl={{ alpha: true, antialias: true }}>
       <ambientLight intensity={1.5} />
