@@ -20,9 +20,16 @@ export function Astronaut({ danceProgress, ...props }) {
   const { actions } = useAnimations(animations, group);
   useEffect(() => {
     if (animations.length > 0) {
-      actions[animations[0].name]?.play();
+      const action = actions[animations[0].name];
+      if (action) {
+        action.play();
+        if (danceProgress) {
+          action.time = 0;
+          action.paused = true;
+        }
+      }
     }
-  }, [actions, animations]);
+  }, [actions, animations, danceProgress]);
 
   const yPosition = useMotionValue(5);
   const ySpring = useSpring(yPosition, { damping: 30 });
@@ -37,7 +44,7 @@ export function Astronaut({ danceProgress, ...props }) {
         if (name === `${part}metarig`) bones[part] = bone;
       }
     });
-    return { bones, world: new Quaternion(), turn: new Quaternion(), axis: new Vector3() };
+    return { bones, base: null, world: new Quaternion(), turn: new Quaternion(), axis: new Vector3() };
   }, [nodes]);
   useFrame(({ clock }) => {
     if (!group.current) return;
@@ -47,6 +54,10 @@ export function Astronaut({ danceProgress, ...props }) {
     const beat = Math.sin(phase);
     const bounce = Math.cos(phase * 2);
     const { bones, world, turn, axis } = danceBones;
+    if (!danceBones.base) {
+      danceBones.base = Object.fromEntries(Object.entries(bones).map(([name, bone]) => [name, bone.quaternion.clone()]));
+    }
+    for (const [name, bone] of Object.entries(bones)) bone.quaternion.copy(danceBones.base[name]);
     // Apply joint rotations after the idle animation, in world-space axes.
     const swing = (part, x, y, z, angle) => {
       const bone = bones[part];
