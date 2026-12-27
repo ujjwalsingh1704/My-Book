@@ -61,7 +61,7 @@ export default function About() {
       <h2>About me</h2>
       <p className="about-tagline">I build full stack applications and AI-powered tools.</p>
       <p className="about-intro">I’m Ujjwal Singh, an aspiring software engineer. I work across frontend, backend and databases to build useful digital products.</p>
-      <div className="about-row" id="journey"><span>Experience</span><div><strong>Kogniti Minds Private Limited</strong><small>Full Stack Web Developer Intern · May–June 2025</small></div></div>
+      <div className="about-row" id="experience"><span>Experience</span><div><strong>Kogniti Minds Private Limited</strong><small>Full Stack Web Developer Intern · May–June 2025</small></div></div>
       <div className="about-row"><span>Studying</span><div><strong>Nitte Meenakshi Institute of Technology</strong><small>B.E. Electronics and Communication · Expected 2027</small></div></div>
       <div className="about-row" id="skills"><span>Skills</span><div className="about-skills">{['Java', 'Python', 'JavaScript', 'SQL', 'Spring Boot', 'React', 'Next.js', 'Node.js', 'PostgreSQL', 'MongoDB', 'Docker', 'Kubernetes'].map(s => <span key={s}>{s}</span>)}</div></div>
       <div className="about-row"><span>Highlights</span><div><strong>Paytm AI Ideathon finalist</strong><small>Code Conspiracy Hackathon first place · 100+ LeetCode problems</small></div></div>
