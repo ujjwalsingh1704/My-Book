@@ -22,6 +22,16 @@ const featuredEvents = [{
     { src: '/events/enigma-pitch-1.png', alt: 'Finalist pitch on stage at NMIT' },
     { src: '/events/enigma-pitch-2.png', alt: 'Presenting the pitch at NMIT' },
   ],
+}, {
+  number: 'scaler-buildverse',
+  name: 'Scaler BuildVerse Hackathon',
+  caption: 'Highlights from the Scaler BuildVerse Hackathon, including our team, the event venue and a look at our HealthAI project.',
+  photos: [
+    { src: '/events/buildverse-team.png', alt: 'Team photo at Scaler BuildVerse' },
+    { src: '/events/buildverse-badge.png', alt: 'Ujjwal Singh’s BuildVerse attendee badge' },
+    { src: '/events/buildverse-venue.png', alt: 'Participants working at the hackathon venue' },
+    { src: '/events/buildverse-healthai.png', alt: 'HealthAI project interface' },
+  ],
 }];
 
 function photoFrom(body) {
