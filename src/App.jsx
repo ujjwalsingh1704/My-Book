@@ -5,6 +5,7 @@ import Scene from './Scene';
 import About from './About';
 import ContactLinks from './ContactLinks';
 import Events from './Events';
+import Journey from './Journey';
 import './portfolio.css';
 
 const sections = [['About', 'about'], ['The work', 'work'], ['Skills', 'skills'], ['Journey', 'journey'], ['Events', 'events'], ['Contact', 'contact']];
@@ -156,6 +157,7 @@ function Contact() {
 export default function App() {
   const [route, setRoute] = useState(() => window.location.hash);
   const isEventRoute = hash => hash === '#events' || /^#event\/\d+$/.test(hash);
+  const isPageRoute = hash => isEventRoute(hash) || hash === '#journey';
   useEffect(() => {
     const onHash = () => setRoute(window.location.hash);
     window.addEventListener('hashchange', onHash);
@@ -163,10 +165,10 @@ export default function App() {
   }, []);
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      if (isEventRoute(route)) window.scrollTo({ top: 0, behavior: 'instant' });
+      if (isPageRoute(route)) window.scrollTo({ top: 0, behavior: 'instant' });
       else if (route) document.getElementById(route.slice(1))?.scrollIntoView();
     });
     return () => cancelAnimationFrame(frame);
   }, [route]);
-  return <><Header /><main>{isEventRoute(route) ? <Events route={route} /> : <><Hero /><Work /><About /></>}</main><Contact /></>;
+  return <><Header /><main>{route === '#journey' ? <Journey /> : isEventRoute(route) ? <Events route={route} /> : <><Hero /><Work /><About /></>}</main><Contact /></>;
 }
