@@ -32,6 +32,16 @@ const featuredEvents = [{
     { src: '/events/buildverse-venue.png', alt: 'Participants working at the hackathon venue' },
     { src: '/events/buildverse-healthai.png', alt: 'HealthAI project interface' },
   ],
+}, {
+  number: 'ace-nmims',
+  name: 'ACE Hackathon — NMIMS Mumbai',
+  caption: 'Highlights from ACE 2.0 at NMIMS Mumbai, held on 12–13 September 2025.',
+  photos: [
+    { src: '/events/ace-laptop.png', alt: 'Laptop at the ACE Hackathon venue' },
+    { src: '/events/ace-participants.png', alt: 'Participants working during the hackathon' },
+    { src: '/events/ace-venue.png', alt: 'Crowd at the event venue' },
+    { src: '/events/ace-certificate.png', alt: 'ACE 2.0 certificate of participation for Ujjwal Singh' },
+  ],
 }];
 
 function photoFrom(body) {
