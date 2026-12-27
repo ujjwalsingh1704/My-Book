@@ -14,6 +14,14 @@ const featuredEvents = [{
     { src: '/events/paytm-venue.jpg', alt: 'Paytm office entrance' },
     { src: '/events/paytm-portrait.jpg', alt: 'Photo from the event wearing an attendee badge' },
   ],
+}, {
+  number: 'enigma-nmit',
+  name: 'Enigma Automation Finalist Pitch',
+  caption: 'Presenting the Enigma Automation finalist pitch at NMIT, Bengaluru.',
+  photos: [
+    { src: '/events/enigma-pitch-1.png', alt: 'Finalist pitch on stage at NMIT' },
+    { src: '/events/enigma-pitch-2.png', alt: 'Presenting the pitch at NMIT' },
+  ],
 }];
 
 function photoFrom(body) {
