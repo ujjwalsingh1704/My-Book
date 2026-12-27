@@ -85,7 +85,7 @@ function makePanelTexture(project, index) {
     ctx.fillStyle = '#b7c9df'; ctx.fillRect(58, 112+i*43, 75-i*4, 5);
   }
   ctx.globalAlpha = 1; ctx.fillStyle = '#eff7ff'; ctx.font = 'bold 25px Arial';
-  ctx.fillText(['Reconciliation overview','Queue activity','Service overview','Repayment breakdown','Campus overview'][index], 185, 120);
+  ctx.fillText(['Reconciliation overview','Queue activity','Service overview','Meeting intelligence','Campus overview'][index], 185, 120);
   for (let i = 0; i < 3; i++) {
     const x = 185+i*197;
     ctx.fillStyle = '#ffffff12'; ctx.fillRect(x, 142, 180, 75);

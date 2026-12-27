@@ -19,8 +19,19 @@ export default function ProjectArt({ index = 0 }) {
     <text x="158" y="90" fontFamily="Arial,sans-serif" fontSize="18" fontWeight="700" fill="#eef5ff">{label}</text>
     <rect x="84" y="128" width="120" height="294" rx="10" fill="#19243b"/>
     {[0,1,2,3,4].map(n => <g key={n} opacity={n===0?1:.45}><rect x="96" y={148+n*36} width="13" height="13" rx="3" fill={color}/><rect x="117" y={152+n*36} width={65-n*5} height="5" rx="2" fill="#c5d5ee"/></g>)}
-    <text x="224" y="151" fontFamily="Arial,sans-serif" fontSize="18" fontWeight="700" fill="#edf5ff">{['Reconciliation overview','Queue activity','Service overview','Repayment breakdown','Campus overview'][index]}</text>
-    {index === 2 ? <g>
+    <text x="224" y="151" fontFamily="Arial,sans-serif" fontSize="18" fontWeight="700" fill="#edf5ff">{['Reconciliation overview','Queue activity','Service overview','Meeting intelligence','Campus overview'][index]}</text>
+    {index === 3 ? <g>
+      <rect x="224" y="174" width="280" height="160" rx="12" fill="#1b2941" stroke={color} strokeOpacity=".6"/>
+      <circle cx="364" cy="249" r="27" fill={color} fillOpacity=".9"/>
+      <path d="M357 235 L357 263 L377 249 Z" fill="#101a2c"/>
+      <path d="M243 310 H485" stroke={color} strokeOpacity=".5" strokeWidth="3"/>
+      {[0,1,2,3].map(n => <g key={n}>
+        <rect x="518" y={174+n*57} width="180" height="47" rx="8" fill="#1b2941"/>
+        <rect x="530" y={186+n*57} width={90-n*8} height="5" rx="2" fill={color}/>
+        <rect x="530" y={198+n*57} width="145" height="4" rx="2" fill="#9cabc5"/>
+      </g>)}
+      {Array.from({length: 32}, (_, n) => <rect key={n} x={226+n*8.5} y={375-(8+(n*13%29))/2} width="4" height={8+(n*13%29)} rx="2" fill={color} opacity=".75"/>)}
+    </g> : index === 2 ? <g>
       {[0,1,2].map(n => <g key={n}><path d={`M470 235 L${295+n*175} 314`} stroke={color} strokeWidth="2" opacity=".6"/><rect x={225+n*165} y="312" width="140" height="67" rx="10" fill="#1b3040" stroke={color}/><text x={295+n*165} y="350" textAnchor="middle" fill="#e3fff5" fontSize="15" fontFamily="Arial">{['Product','Order','Inventory'][n]}</text></g>)}
       <rect x="390" y="187" width="160" height="51" rx="10" fill="#23463e" stroke={color}/><text x="470" y="219" textAnchor="middle" fill="#e3fff5" fontSize="16" fontFamily="Arial">API Gateway</text>
     </g> : <>
