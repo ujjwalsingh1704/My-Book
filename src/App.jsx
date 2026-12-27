@@ -156,7 +156,7 @@ function Contact() {
 
 export default function App() {
   const [route, setRoute] = useState(() => window.location.hash);
-  const isEventRoute = hash => hash === '#events' || /^#event\/\d+$/.test(hash);
+  const isEventRoute = hash => hash === '#events' || /^#event\/[a-z0-9-]+$/.test(hash);
   const isPageRoute = hash => isEventRoute(hash) || hash === '#journey';
   useEffect(() => {
     const onHash = () => setRoute(window.location.hash);
