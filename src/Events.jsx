@@ -5,6 +5,17 @@ const repo = 'Portfolio';
 const marker = '<!-- portfolio-event -->';
 const api = `https://api.github.com/repos/${owner}/${repo}/issues`;
 
+const featuredEvents = [{
+  number: 'paytm-mumbai',
+  name: 'Paytm Mumbai Ideathon Finalist',
+  caption: 'A look back at my experience as a finalist at the Paytm Ideathon in Mumbai.',
+  photos: [
+    { src: '/events/paytm-audience.jpg', alt: 'Audience during a session at the ideathon' },
+    { src: '/events/paytm-venue.jpg', alt: 'Paytm office entrance' },
+    { src: '/events/paytm-portrait.jpg', alt: 'Photo from the event wearing an attendee badge' },
+  ],
+}];
+
 function photoFrom(body) {
   const markdown = body.match(/!\[[^\]]*\]\((https:\/\/[^\s)]+)[^)]*\)/i);
   const html = body.match(/<img\b[^>]*\bsrc=["'](https:\/\/[^"']+)["']/i);
@@ -54,8 +65,14 @@ export default function Events({ route }) {
   const [events, setEvents] = useState([]);
   const [status, setStatus] = useState('loading');
   const [retry, setRetry] = useState(0);
-  const number = route.match(/^#event\/(\d+)$/)?.[1];
+  const number = route.match(/^#event\/([a-z0-9-]+)$/)?.[1];
+  const featured = featuredEvents.find(event => String(event.number) === number);
   useEffect(() => {
+    if (featured || (number && !/^\d+$/.test(number))) {
+      setEvents([]);
+      setStatus('ready');
+      return;
+    }
     const controller = new AbortController();
     async function load() {
       setStatus('loading');
@@ -73,22 +90,25 @@ export default function Events({ route }) {
     }
     load();
     return () => controller.abort();
-  }, [number, retry]);
-  const detail = number ? events.find(e => String(e.number) === number) : null;
+  }, [number, featured, retry]);
+  const detail = featured || (number ? events.find(e => String(e.number) === number) : null);
   return <section className="events-page content-section">
     {number ? <><a className="pill" href="#events">← All events</a>
       {status === 'ready' && detail && <article className="event-detail">
         <span className="eyebrow">Event</span><h1>{detail.name}</h1>
-        {detail.photo && <img src={detail.photo} alt={`${detail.name} event`} />}
         <p>{detail.caption}</p>
+        {detail.photos ? <div className="event-photo-gallery">{detail.photos.map(photo =>
+          <a href={photo.src} key={photo.src} target="_blank" rel="noreferrer">
+            <img src={photo.src} alt={photo.alt} loading="lazy" />
+          </a>
+        )}</div> : detail.photo && <img src={detail.photo} alt={`${detail.name} event`} />}
       </article>}
       {status === 'ready' && !detail && <p>Event not found.</p>}
     </> : <><span className="eyebrow">Portfolio journal</span><h1>Events</h1>
       <p>Hackathons, meetups and moments along the way.</p><PublishEvent />
-      {status === 'ready' && events.length === 0 && <p className="event-empty">No events published yet. Add your first event above.</p>}
-      <div className="event-grid">{events.map(event => <a className="event-card" key={event.number} href={`#event/${event.number}`}>
-        {event.photo ? <img src={event.photo} alt="" /> : <div className="event-placeholder">US</div>}
-        <div><h2>{event.name}</h2><p>{event.caption}</p><span>View event ↗</span></div>
+      <div className="event-grid">{[...featuredEvents, ...events].map(event => <a className="event-card" key={event.number} href={`#event/${event.number}`}>
+        {event.photos?.[0] || event.photo ? <img src={event.photos?.[0]?.src || event.photo} alt="" /> : <div className="event-placeholder">US</div>}
+        <div><h2>{event.name}</h2><p>{event.caption}</p><span>View event{event.photos ? ` · ${event.photos.length} photos` : ''} ↗</span></div>
       </a>)}</div>
     </>}
     {status === 'loading' && <p role="status">Loading events…</p>}
