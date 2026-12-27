@@ -1,11 +1,9 @@
 import { AboutScene } from './Scene';
 
 const milestones = [
-  { date: '2026', title: 'Paytm AI Ideathon finalist', place: 'AI-powered payment reconciliation and MDR recovery' },
-  { date: 'Jun 2026', title: 'E-Commerce Microservices Platform', place: 'Spring Boot, Docker and Kubernetes', link: '#project-2' },
-  { date: 'May–Jun 2025', title: 'Full Stack Web Developer Intern', place: 'Kogniti Minds Private Limited' },
-  { date: 'Expected 2027', title: 'B.E. Electronics and Communication', place: 'Nitte Meenakshi Institute of Technology, Bengaluru' },
-  { date: 'Achievement', title: 'Code Conspiracy Hackathon · 1st place', place: 'NMIT ASE Club' },
+  { date: '2025', title: 'UI/UX Designer & Design Head', place: 'Google Developer Club · NMIT, Bengaluru' },
+  { date: '2025', title: 'Full Stack & Automation Engineer', place: 'Building full stack applications and automating workflows' },
+  { date: '2026', title: 'AI Engineer & Product Developer', place: 'Building AI-powered tools and developing digital products' },
 ];
 
 export default function Journey() {
