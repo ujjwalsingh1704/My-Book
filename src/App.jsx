@@ -3,9 +3,12 @@ import { projects } from './projects';
 import ProjectArt from './ProjectArt';
 import Scene from './Scene';
 import About from './About';
+import ContactLinks from './ContactLinks';
+import Events from './Events';
+import Journey from './Journey';
 import './portfolio.css';
 
-const sections = [['About', 'about'], ['The work', 'work'], ['Skills', 'skills'], ['Journey', 'journey'], ['Contact', 'contact']];
+const sections = [['About', 'about'], ['The work', 'work'], ['Skills', 'skills'], ['Journey', 'journey'], ['Events', 'events'], ['Contact', 'contact']];
 
 function SoundControl() {
   const [on, setOn] = useState(false);
@@ -146,13 +149,26 @@ function Contact() {
   return <footer id="contact" className="content-section contact-section">
     <span className="eyebrow">03 / Contact</span><h2>Let’s talk.</h2>
     <p>Have a project or opportunity in mind?</p>
-    <div className="contact-links"><a className="pill light" href="mailto:maharishisingh1703@gmail.com">Email me ↗</a>
-      <a className="pill" href="https://www.linkedin.com/in/ujjwal-singh-956153281/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-      <a className="pill" href="https://github.com/ujjwalsingh1704" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+    <ContactLinks />
     <div className="footer-line"><span>© Ujjwal Singh · <a href="https://sketchfab.com/3d-models/tenhun-falling-spaceman-fanart-9fd80b6a259f41fd99e6f56eee686dc5" target="_blank" rel="noreferrer">Astronaut by wallmasterr, CC BY 4.0</a></span><a href="#home">Back to top ↑</a></div>
   </footer>;
 }
 
 export default function App() {
-  return <><Header /><main><Hero /><Work /><About /></main><Contact /></>;
+  const [route, setRoute] = useState(() => window.location.hash);
+  const isEventRoute = hash => hash === '#events' || /^#event\/\d+$/.test(hash);
+  const isPageRoute = hash => isEventRoute(hash) || hash === '#journey';
+  useEffect(() => {
+    const onHash = () => setRoute(window.location.hash);
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      if (isPageRoute(route)) window.scrollTo({ top: 0, behavior: 'instant' });
+      else if (route) document.getElementById(route.slice(1))?.scrollIntoView();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [route]);
+  return <><Header /><main>{route === '#journey' ? <Journey /> : isEventRoute(route) ? <Events route={route} /> : <><Hero /><Work /><About /></>}</main><Contact /></>;
 }
