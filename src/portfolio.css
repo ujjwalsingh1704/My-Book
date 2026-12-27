@@ -106,3 +106,15 @@ h1,h2,h3,.hero-name{font-family:'Libre Caslon Display',Georgia,serif;font-weight
 .journey-content{width:min(58%,1000px)}.journey-content h1{font:400 clamp(58px,7.5vw,128px)/1 'Libre Caslon Display',Georgia,serif;letter-spacing:-.045em;margin:8px 0 28px}
 .milestones{list-style:none;padding:0;margin:0;background:linear-gradient(to right,#0b1427a0,transparent)}.milestones li{display:grid;grid-template-columns:minmax(100px,23%) 1fr;gap:14px;border-top:1px solid var(--line);padding:clamp(13px,2vh,25px) 0}.milestone-date,.milestones small{color:#b9c8e0;font-size:clamp(13px,1.15vw,18px)}.milestone-date{padding-top:5px}.milestones strong,.milestones a{font:400 clamp(21px,2vw,36px)/1.15 'Libre Caslon Display',Georgia,serif}.milestones small{display:block;margin-top:4px;line-height:1.4}.milestones a:hover{color:var(--ice)}
 @media(max-width:850px){.journey-page{display:flex;flex-direction:column;align-items:stretch;padding:85px 20px 28px}.journey-art{position:relative;inset:auto;height:clamp(280px,55vw,450px);margin:0 -20px 10px;z-index:0}.journey-content{width:100%}.journey-character{inset:0 0 0 20%}.journey-moon{top:8%;left:16%}.milestones li{grid-template-columns:100px 1fr}}
+
+.event-card > .event-carousel{padding:0;position:relative}
+.event-carousel-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.event-carousel-track::-webkit-scrollbar{display:none}
+.event-carousel-track:focus-visible{outline:2px solid var(--ice);outline-offset:-3px}
+.event-carousel-slide{flex:0 0 100%;min-width:0;aspect-ratio:1.6;scroll-snap-align:start;background:#111a2b}
+.event-card .event-carousel-slide img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
+.event-carousel-prev,.event-carousel-next{position:absolute;top:50%;transform:translateY(-50%);border:1px solid #ffffff55;border-radius:50%;width:34px;height:34px;background:#080d19cc;color:white;font:26px/1 Georgia,serif;display:grid;place-items:center;cursor:pointer}
+.event-carousel-prev{left:9px}.event-carousel-next{right:9px}
+.event-carousel-prev:disabled,.event-carousel-next:disabled{opacity:.32;cursor:default}
+.event-carousel-count{position:absolute;bottom:8px;right:10px;padding:3px 9px;border-radius:14px;background:#080d19cc;color:white!important;font-size:12px}
+.event-card-body a{display:inline-block;margin-top:10px;color:var(--ice);text-decoration:underline;text-underline-offset:3px}
